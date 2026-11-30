@@ -14,7 +14,6 @@ export default function App() {
           <Route path="posts" element={<PostListPage />} />
           <Route path="posts/:postId" element={<PostDetailPage />} />
           <Route path="*" element={<NotFoundPage />} />
-          
         </Route>
       </Routes>
     </BrowserRouter>

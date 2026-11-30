@@ -6,7 +6,6 @@ export default function Header() {
       <Link to="/" className="brand">
         📝 React Blog
       </Link>
-
       <nav className="nav">
         <NavLink to="/" end="false">
           홈
