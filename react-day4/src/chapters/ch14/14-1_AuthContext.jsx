@@ -4,9 +4,10 @@ import AuthProvider from './context/AuthProvider'
 import { useAuth } from './context/AuthContext'
 
 function Header() {
-  const { user, logout } = useAuth()
+  // useAuth : AuthContext(통로)에서 값을 꺼내 쓰는 함수이다.
+  const { user, logout } = useAuth(); // 로그인한 사용자 정보(user)와 로그아웃 함수(logout)를 꺼낸다
   return (
-    <div className="box row" style={{ justifyContent: 'space-between' }}>
+    <div className="box row" style={{ justifyContent: "space-between" }}>
       <b>📝 React Blog</b>
       {user ? (
         <span className="row">
@@ -19,7 +20,7 @@ function Header() {
         <span className="hint">로그인 안 함</span>
       )}
     </div>
-  )
+  );
 }
 
 function Page() {
@@ -52,7 +53,8 @@ function LoginBox() {
 }
 
 function PostItem() {
-  const { user } = useAuth()
+  const { user } = useAuth() 
+  // 게시글 페이지에 갔을떄, 자신이(특정유저)작성한 글인 경우에만 수정, 삭제버튼이 보이게 구현
   return (
     <div className="box row" style={{ justifyContent: 'space-between' }}>
       <span>#1 첫 번째 글</span>

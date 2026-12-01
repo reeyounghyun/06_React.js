@@ -2,6 +2,16 @@ import { useEffect, useState } from 'react'
 import axios from 'axios'
 import { createPost, deletePost, getPosts, updatePost } from './api/posts'
 
+/*  
+요청 이후의 목록 갱신 방법
+  - 1. 상태값을 직접 수정한다. (작은 사이즈 어플리케이션 / 개인만 사용하는 데이터 일 때)
+    -> 서버로 보낼 요청의 갯수가 줄어들어 속도가 더 빨라질수 있다.
+
+  - 2. 서버로 요청을 보내서 갱신한다. (여러명에서 동시에 사용하는 데이터 일 때)
+    -> 서버와 확실히 상태가 같아진다. (TanStckQuery 를 하게뫼면 , 수정이후 자동으로 다시 받아오게 되어있다.)
+  */
+
+
 export default function UpdateList() {
   const [posts, setPosts] = useState([])
   const [isLoading, setIsLoading] = useState(true)

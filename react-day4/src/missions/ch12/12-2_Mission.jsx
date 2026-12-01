@@ -20,6 +20,7 @@ export default function Mission() {
   const [sent, setSent] = useState(null)
 
   function submit(formData) {
+    console.log(Object.fromEntries(formData));
     setSent({
       email: formData.get('email'),
       rating: formData.get('rating'),
@@ -32,12 +33,12 @@ export default function Mission() {
       <h3>📮 피드백 보내기</h3>
       <form action={submit}>
         <p>
-          {/* 🐞 */}
-          <input placeholder="이메일" />
+          {/* 🐞 input 속성값에 name이 없어서 기준이 없음, name="email" 추가 */}
+          <input name="email" placeholder="이메일" />
         </p>
         <p>
-          {/* 🐞 */}
-          <select name="rate" defaultValue="5">
+          {/* 🐞 select의 name을 rate에서 rating으로 변경 */}
+          <select name="rating" defaultValue="5">
             <option value="5">⭐⭐⭐⭐⭐</option>
             <option value="4">⭐⭐⭐⭐</option>
             <option value="3">⭐⭐⭐</option>
@@ -57,5 +58,5 @@ export default function Mission() {
         </article>
       )}
     </div>
-  )
+  );
 }

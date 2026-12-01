@@ -22,30 +22,56 @@
 // ✅ 확인: [등록]을 누르면 1.5초 동안 "등록 중…"으로 잠기고, 끝나면 "등록됨 (201)" 이 보인다. 빈 댓글은 오류 메시지
 // 📖 막히면: 12-3 예제
 import axios from 'axios'
+import { useActionState } from 'react'
+
 
 const BASE_URL = 'https://jsonplaceholder.typicode.com'
 const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms))
 
-async function submit(formData) {
+async function submit(prevState, formData) {
   const body = formData.get('body').trim()
-  await wait(1500) // 느린 인터넷 흉내
-  const response = await axios.post(`${BASE_URL}/comments`, { postId: 1, name: '익명', body })
-  console.log('등록 완료', response.status)
+
+  if (!body) {
+    return { error: "댓글을 입력하세요", message: null, body };
+  }
+
+ try {
+   await wait(1500); // 느린 인터넷 흉내
+   const response = await axios.post(`${BASE_URL}/comments`, {
+     postId: 1,
+     name: "익명",
+     body,
+   });
+    return { error: null, message: `등록됨 (${response.status})`, body: "" };
+ } catch (err) {
+   return { error: `등록에 실패했어요 (${err.message})`, message: null, body };
+ }
 }
+
 
 export default function Mission() {
   // TODO 1
+  // useActionState
+  const [state, formAction, isPending] = useActionState(submit, {
+    error: null,
+    message: null,
+    body: "",
+  });
 
   return (
     <div>
       <h3>💬 댓글 달기</h3>
-      <form action={submit}>
-        <textarea name="body" placeholder="댓글" />
+      <form className="box stack" action={formAction}>
+        <textarea className="input" name="body" placeholder="댓글" defaultValue={state.body} />
         <p>
-          <button>등록</button>
+          <button className="btn primary" disabled={isPending}>
+            {isPending ? "등록 중…" : "등록"}
+          </button>
         </p>
       </form>
       {/* TODO 4. 결과 · 오류 메시지 */}
+      {state.error && <p className="bad">❌ {state.error}</p>}
+      {state.message && <p className="good">{state.message}</p>}
     </div>
-  )
+  );
 }

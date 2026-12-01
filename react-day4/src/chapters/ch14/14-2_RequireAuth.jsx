@@ -3,10 +3,19 @@ import { MemoryRouter, Navigate, NavLink, Route, Routes, useLocation, useNavigat
 import AuthProvider from './context/AuthProvider'
 import { useAuth } from './context/AuthContext'
 
+/* MemoryRouter : 현재 주소와 방문 기록을 브라우저가 아니라, 메모리에서만 들고잇는 라우터 이다.
+  - <-> BrowserRouter : 브라우저에 저장된 내용
+*/
+
+/* RequireAuth : 로그인하지 않는사람을 특정 주소에서 돌려보내는 컴포넌트 이다. */
 function RequireAuth({ children }) {
-  const { user } = useAuth()
-  if (!user) return <Navigate to="/login" replace />
-  return children
+  const { user } = useAuth();
+
+  // <Navigate/> : useNevigate의 컴포넌트 버전 -> 화면에 그려지는 순간 주소로 이동한다.
+  // replace : 방문기록을 바꿔치기 하는것 -> 뒤로가기를 해도 /writ로 이동하지 않는다.
+  if (!user) return <Navigate to="/login" replace />;
+  // 로그인을 안했으면 로그인 화면으로 이동
+  return children; // 했으면 원래 페이지로 이동
 }
 
 function HomePage() {

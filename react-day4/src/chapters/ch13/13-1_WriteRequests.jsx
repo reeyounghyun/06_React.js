@@ -34,6 +34,7 @@ export default function WriteRequests() {
     {
       label: '③ fetch POST (헤더 빠뜨림)',
       run: async () => {
+        // 서버에서 본문을 json으로 인식 할 수 없음, header가 빠졌기 때문에
         const res = await fetch(`${BASE_URL}/posts`, { method: 'POST', body: JSON.stringify(NEW_POST) })
         return res.json()
       },

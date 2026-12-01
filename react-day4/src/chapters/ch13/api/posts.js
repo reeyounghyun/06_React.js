@@ -7,6 +7,7 @@ export async function getPosts(signal) {
   return response.data
 }
 
+// azios: 해더 - JSON변환을 알아서 해준다.
 export async function createPost(post) {
   const response = await client.post('/posts', post)
   return response.data

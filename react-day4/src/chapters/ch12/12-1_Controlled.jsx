@@ -16,9 +16,19 @@ export default function Controlled() {
     <div className="stack">
       <div className="box stack">
         <h3>① 입력 도중에 검사하기</h3>
-        <input className="input" placeholder="이메일" value={email} onChange={(e) => setEmail(e.target.value)} />
-        <p className={email === '' || hasAt ? 'hint' : 'bad'}>
-          {email === '' ? '입력해 보세요' : hasAt ? '✅ 형식 OK' : '⚠️ @ 가 없어요'} · {email.length}자
+        <input
+          className="input"
+          placeholder="이메일"
+          value={email}
+          onChange={(e) => setEmail(e.target.value)}
+        />
+        <p className={email === "" || hasAt ? "hint" : "bad"}>
+          {email === ""
+            ? "입력해 보세요"
+            : hasAt
+              ? "✅ 형식 OK"
+              : "⚠️ @ 가 없어요"}{" "}
+          · {email.length}자
         </p>
       </div>
 
@@ -29,6 +39,10 @@ export default function Controlled() {
           <span className="bad">← 입력이 안 된다 (콘솔에 경고)</span>
         </div>
         <div className="row">
+          {/*
+            value만 있고 onChange가 없으면, 입력이 막히고 경고가 뜬다.
+            해결: 사용자가 값을 바꾸면 안 되는 칸에는 readOnly를 붙이면 경고가 뜨지 않는다.
+            */}
           <input className="input" value="읽기 전용" readOnly />
           <span className="good">← 일부러 막을 거면 readOnly</span>
         </div>
@@ -37,7 +51,11 @@ export default function Controlled() {
       <div className="box stack">
         <h3>③ preventDefault · ④ 버튼 type</h3>
         <label className="row">
-          <input type="checkbox" checked={preventReload} onChange={(e) => setPreventReload(e.target.checked)} />
+          <input
+            type="checkbox"
+            checked={preventReload}
+            onChange={(e) => setPreventReload(e.target.checked)}
+          />
           onSubmit에서 e.preventDefault() 부르기
         </label>
         <form className="row" onSubmit={handleSubmit}>
@@ -52,9 +70,10 @@ export default function Controlled() {
           제출된 횟수: <b>{submitCount}</b>
         </p>
         <p className="hint">
-          체크를 끄고 [제출] → 페이지가 새로 뜨면서 숫자가 0으로. [type 없는 버튼]도 제출로 세어진다. type=&quot;button&quot;만 아무 일도 안 한다
+          체크를 끄고 [제출] → 페이지가 새로 뜨면서 숫자가 0으로. [type 없는
+          버튼]도 제출로 세어진다. type=&quot;button&quot;만 아무 일도 안 한다
         </p>
       </div>
     </div>
-  )
+  );
 }

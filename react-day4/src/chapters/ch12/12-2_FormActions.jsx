@@ -1,23 +1,45 @@
 import { useState } from 'react'
 
-export default function FormActions() {
-  const [result, setResult] = useState(null)
+/* React 19 ver => <form action={함수}>, FormData
 
+제어 컴포넌트와 다른 점
+ - 제출하는 순간에 입력칸의 값을 FormData로 한 번에 받는다.
+ - e.preventDefault()를 사용 안 해도 된다. -> React가 알아서 막아준다
+ - 제출이 끝나면 입력칸이 자동으로 비워진다.
+ */
+
+export default function FormActions() {
+  const [result, setResult] = useState(null);
+
+  /* formData : onSubmit의 e처럼 함수가 받는 매개변수지만, e 대신 폼에 입력된 값들이 담겨 온다.
+     입력칸의 name 속성 이름으로 값을 꺼내 올 수 있다. (formData.get("name 속성 이름"))
+  */
+
+  // action 함수라고 부른다
   function submit(formData) {
     setResult({
-      title: formData.get('title'),
-      body: formData.get('body'),
-      category: formData.get('category'),
-      author: formData.get('author'),
+      title: formData.get("title"),
+      body: formData.get("body"),
+      category: formData.get("category"),
+      author: formData.get("author"),
       all: Object.fromEntries(formData),
-    })
+    });
   }
 
   return (
     <div className="stack">
       <form className="box stack" action={submit}>
-        <input className="input" name="title" placeholder='제목 (name="title")' />
-        <textarea className="input" name="body" rows={3} placeholder='내용 (name="body")' />
+        <input
+          className="input"
+          name="title"
+          placeholder='제목 (name="title")'
+        />
+        <textarea
+          className="input"
+          name="body"
+          rows={3}
+          placeholder='내용 (name="body")'
+        />
         <select className="input" name="category" defaultValue="일상">
           <option>일상</option>
           <option>공부</option>
@@ -48,7 +70,9 @@ export default function FormActions() {
               </tr>
               <tr>
                 <th>formData.get(&apos;author&apos;)</th>
-                <td className="bad">{JSON.stringify(result.author)} ← name이 없어서 못 찾음</td>
+                <td className="bad">
+                  {JSON.stringify(result.author)} ← name이 없어서 못 찾음
+                </td>
               </tr>
               <tr>
                 <th>Object.fromEntries(formData)</th>
@@ -64,11 +88,17 @@ export default function FormActions() {
       <div className="note">
         <h3>👉 확인해 보세요</h3>
         <ul>
-          <li>[저장]을 누르면 입력칸이 자동으로 비워진다 — 제어 컴포넌트에서는 직접 setState('')로 비워야 했다</li>
+          <li>
+            [저장]을 누르면 입력칸이 자동으로 비워진다 — 제어 컴포넌트에서는
+            직접 setState('')로 비워야 했다
+          </li>
           <li>새로고침이 일어나지 않는다 — preventDefault를 쓰지 않았는데도</li>
-          <li>작성자 칸에 뭘 써도 null — name 속성이 없으면 FormData에 들어가지 않는다</li>
+          <li>
+            작성자 칸에 뭘 써도 null — name 속성이 없으면 FormData에 들어가지
+            않는다
+          </li>
         </ul>
       </div>
     </div>
-  )
+  );
 }

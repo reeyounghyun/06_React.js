@@ -53,13 +53,15 @@ function ActionForm() {
 }
 
 function MixedForm() {
-  const [nickname, setNickname] = useState('')
+  const [nickname, setNickname] = useState('') // 제어 컴포넌트
   const [saved, setSaved] = useState(null)
 
   function save(formData) {
-    setSaved({ nickname, intro: formData.get('intro') })
-  }
+    setSaved({ nickname, intro: formData.get('intro') }) // form action
+  } // 초기화가 안된다
 
+
+  /* from  action의 자동 초기화가 따로 만들어놓은 제어컴포넌트의 상태값을 초기화 시키지 않는다. */
   return (
     <form className="box stack" style={{ flex: 1, minWidth: 260 }} action={save}>
       <h3>③ 섞으면</h3>
