@@ -1,0 +1,7 @@
+99_BE_FE/
+
+**/.env
+**/.env.*
+**/application-secret.yaml
+
+.vscode/
